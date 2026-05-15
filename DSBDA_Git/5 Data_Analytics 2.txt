@@ -1,0 +1,63 @@
+# full code
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("Social_Network_Ads.csv")
+
+df.isnull().sum()
+
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+df["Gender_encoded"] = le.fit_transform(df["Gender"])
+df = df.drop("Gender", axis=1)
+
+
+x = df.drop("Purchased", axis=1)
+y = df["Purchased"]
+
+from sklearn.model_selection import train_test_split
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.25, random_state=0)
+
+from sklearn.linear_model import LogisticRegression
+model = LogisticRegression()
+model.fit(x_train, y_train)
+
+y_pred = model.predict(x_test)
+print("Predicted values:\n", y_pred)
+
+from sklearn.metrics import confusion_matrix
+cm = confusion_matrix(y_test, y_pred)
+print("Confusion Matrix:\n", cm)
+
+TN = cm[0][0]
+FP = cm[0][1]
+FN = cm[1][0]
+TP = cm[1][1]
+
+print("TP:", TP)
+print("FP:", FP)
+print("TN:", TN)
+print("FN:", FN)
+
+accuracy = (TP + TN) / (TP + TN + FP + FN)
+precision = TP / (TP + FP)
+recall = TP / (TP + FN)
+
+print("Accuracy:", accuracy)
+print("Precision:", precision)
+print("Recall:", recall)
+
+## Evaluation metrices
+    ## 1 confusion matrix
+
+from sklearn.metrics import confusion_matrix , classification_report , accuracy_score , precision_score , recall_score , f1_score
+
+cm = confusion_matrix(y_test , y_pred)
+print(cm)
+print("Classification Report : \n" , classification_report(y_test , y_pred))
+print("accuracy Report : " , accuracy_score(y_test , y_pred))
+print("precision Report : " , precision_score(y_test , y_pred))
+print("recall Report : " , recall_score(y_test , y_pred))
+print("f1 Report : " , f1_score(y_test , y_pred))

@@ -1,0 +1,30 @@
+import pandas as pd
+import numpy as np
+from sklearn import preprocessing
+
+df = pd.read_csv("iris.csv")
+
+df.shape
+
+df.info()
+
+df.describe()
+
+df.isnull().sum()
+
+df.dtypes
+
+df['species'] = df['species'].astype('category')
+
+col_names = ["sepal_length", "sepal_width", "petal_length", "petal_width"]
+min_max = preprocessing.MinMaxScaler()
+df[col_names] = min_max.fit_transform(df[col_names])
+
+one_hot = preprocessing.OneHotEncoder()
+encoded = one_hot.fit_transform(df[['species']]).toarray()
+
+encoded_df = pd.DataFrame(encoded)
+encoded_df
+
+encoded_df = pd.DataFrame(encoded, columns=one_hot.get_feature_names_out(['species']))
+encoded_df

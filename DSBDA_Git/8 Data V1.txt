@@ -1,0 +1,62 @@
+# full code
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+dataset = sns.load_dataset('titanic')
+dataset.head()
+
+sns.distplot(x = dataset['age'], bins = 10)
+
+sns.distplot(x = dataset['age'], bins = 10)
+
+sns.distplot(dataset['age'], bins = 10,kde=False)
+
+sns.jointplot(x = dataset['age'], y = dataset['fare'], kind =
+'scatter')
+
+sns.jointplot(x = dataset['age'], y = dataset['fare'], kind = 'hex')
+
+sns.rugplot(dataset['fare'])
+
+sns.barplot(x='sex', y='age', data=dataset)
+
+sns.barplot(x='sex', y='age', data=dataset, estimator=np.std)
+
+sns.countplot(x='sex', data=dataset)
+
+sns.boxplot(x='sex', y='age', data=dataset)
+
+sns.boxplot(x='sex', y='age', data=dataset, hue="survived")
+
+sns.violinplot(x='sex', y='age', data=dataset)
+
+sns.violinplot(x='sex', y='age', data=dataset, hue='survived')
+
+sns.stripplot(x='sex', y='age', data=dataset, jitter=False)
+
+sns.stripplot(x='sex', y='age', data=dataset, jitter=True)
+
+sns.stripplot(x='sex', y='age', data=dataset, jitter=True, hue='survived')
+
+sns.swarmplot(x='sex', y='age', data=dataset)
+
+sns.swarmplot(x='sex', y='age', data=dataset, hue='survived')
+
+corr = dataset.corr(numeric_only=True)
+sns.heatmap(corr)
+
+sns.heatmap(corr, annot=True)
+
+sns.heatmap(corr, cmap='YlGnBu')
+
+sns.histplot(dataset['fare'], kde=False, bins=10)
+
+
+
+
+
+
+

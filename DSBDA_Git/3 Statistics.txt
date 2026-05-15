@@ -1,0 +1,30 @@
+# full code
+
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("Titanic-Dataset.csv")
+
+df
+
+df.isnull().sum()
+
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+
+group_data = df.groupby('Sex')['Age']
+
+group_data.describe()
+
+group_data.apply(list)
+
+df1 = pd.read_csv("iris.csv")
+
+df1
+
+group_data1 = df1.groupby('species')
+
+group_data1.describe()
+
+for spec, data in group_data1:
+    print("Species : ", spec)
+    print(data.describe())

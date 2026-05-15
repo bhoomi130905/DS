@@ -1,0 +1,103 @@
+# full code
+
+import pandas as pd
+import numpy as np
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+
+# Added species column
+df['species'] = iris.target
+
+# Convert numeric labels to flower names
+df['species'] = df['species'].map({
+    0: 'setosa',
+    1: 'versicolor',
+    2: 'virginica'
+})
+
+df.head()
+
+df.info()
+
+df.isnull().sum()
+
+x = df.drop("species", axis=1)
+y = df["species"]
+
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+
+df['species_encod'] = le.fit_transform(df['species'])
+
+df = df.drop("species", axis=1)
+
+print(le.classes_)
+
+from sklearn.model_selection import train_test_split
+
+x_train, x_test, y_train, y_test = train_test_split(
+    x,
+    y,
+    train_size=0.8,
+    random_state=42
+)
+
+from sklearn.naive_bayes import GaussianNB
+
+model = GaussianNB()
+
+model.fit(x_train, y_train)
+
+predict_value = model.predict([[5.1, 3.5, 1.4, 0.2]])
+
+print(predict_value)
+
+y_predict = model.predict(x_test)
+
+model.score(x_test, y_test)
+
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score
+
+cm = confusion_matrix(y_test, y_predict)
+
+print("Confusion Matrix:\n", cm)
+
+total = np.sum(cm)
+
+print("\nClass-wise TP, FP, FN, TN:\n")
+
+for i in range(len(cm)):
+
+    TP = cm[i, i]
+
+    FN = np.sum(cm[i, :]) - TP
+
+    FP = np.sum(cm[:, i]) - TP
+
+    TN = total - (TP + FP + FN)
+
+    print(f"{le.classes_[i]}:")
+
+    print(f"TP={TP}, FP={FP}, FN={FN}, TN={TN}\n")
+
+accuracy = accuracy_score(y_test, y_predict)
+
+precision = precision_score(y_test, y_predict, average='macro')
+
+recall = recall_score(y_test, y_predict, average='macro')
+
+f1 = f1_score(y_test, y_predict, average='macro')
+
+print("Overall Metrics:")
+
+print("Accuracy :", accuracy)
+
+print("Precision:", precision)
+
+print("Recall :", recall)
+
+print("F1 Score :", f1)

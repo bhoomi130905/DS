@@ -1,0 +1,57 @@
+
+import nltk
+import re
+import pandas as pd
+from nltk.tokenize import sent_tokenize, word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from nltk import pos_tag
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('averaged_perceptron_tagger_eng')
+
+text = "Tokenization is the first step in text analytics."
+
+print(sent_tokenize(text))
+print(word_tokenize(text))
+
+text = "How to remove stop words with NLTK library in Python?"
+
+stop_words = set(stopwords.words("english"))
+text = re.sub('[^a-zA-Z]', ' ', text)
+tokens = word_tokenize(text.lower())
+
+filtered = [w for w in tokens if w not in stop_words]
+print(filtered)
+
+ps = PorterStemmer()
+words = ["studies", "studying", "cries", "cry"]
+
+for w in words:
+    print(ps.stem(w))
+
+lemmatizer = WordNetLemmatizer()
+
+for w in words:
+    print(lemmatizer.lemmatize(w))
+
+sentence = "The red sweater fits him perfectly"
+tokens = word_tokenize(sentence)
+print(pos_tag(tokens))
+
+docs = [
+    "Jupiter is the largest planet",
+    "Mars is the fourth planet from the sun"
+]
+
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(docs)
+
+print(vectorizer.get_feature_names_out())
+print(X.toarray())
+```

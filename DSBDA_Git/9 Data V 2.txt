@@ -1,0 +1,21 @@
+# full code
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset('titanic')
+
+sns.boxplot(data=df, x='sex', y='age', hue='survived', palette='viridis')
+
+plt.title('Age Distribution by Gender and Survival Status on the Titanic')
+plt.xlabel('Gender')
+plt.ylabel('Age')
+
+plt.xticks(ticks=[0, 1], labels=['Male', 'Female'])
+
+plt.legend(title='Survived', loc='upper right', labels=['No', 'Yes'])
+
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+
+plt.show()
+
